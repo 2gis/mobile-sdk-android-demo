@@ -10,6 +10,7 @@ import ru.dgis.sdk.demo.compose.ComposeExampleMapOptions
 import ru.dgis.sdk.demo.compose.examples.controls.ControlsExample
 import ru.dgis.sdk.demo.compose.examples.copyright.CopyrightExample
 import ru.dgis.sdk.demo.compose.examples.fps.FpsExample
+import ru.dgis.sdk.demo.compose.examples.glk.GlkExample
 import ru.dgis.sdk.demo.compose.examples.markers.MarkersExample
 import ru.dgis.sdk.demo.compose.examples.minimap.MinimapExample
 import ru.dgis.sdk.demo.compose.examples.navigation.NavigationExample
@@ -43,6 +44,7 @@ val composeExampleCatalog: List<CatalogEntry> = listOf(
     SearchItemExample,
     NavigationExample,
     RouteEditorExample,
+    GlkExample,
     SharedRouteExample
 ).map { CatalogEntry(it) }
 
