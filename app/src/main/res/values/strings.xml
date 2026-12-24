@@ -88,4 +88,9 @@
         <item>System</item>
     </string-array>
     <string name="locale">Locale</string>
+    <string name="compose_example_glk_summary">A walking route at Manzherok ski resort</string>
+    <string name="compose_example_glk_description">The map opens with a walking route at Manzherok ski resort. Long press the map to change the start or finish, or clear both points.</string>
+    <string name="glk_start_point">Start point</string>
+    <string name="glk_finish_point">Finish point</string>
+    <string name="glk_clear_points">Clear Points</string>
 </resources>
