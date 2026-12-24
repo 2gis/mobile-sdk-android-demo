@@ -99,10 +99,15 @@ private fun GlkRoute(
     finish: RouteSearchPoint?
 ) {
     val margin = with(LocalDensity.current) { 56.dp.roundToPx() }
+    val markerManager = remember(map) { MapObjectManager(map) }
+    DisposableEffect(markerManager) {
+        onDispose { markerManager.close() }
+    }
+
     var hasRoute by remember(map, start, finish) { mutableStateOf(false) }
     if (!hasRoute) {
-        start?.let { GlkPointMarker(map, sdkContext, it, R.drawable.ic_start) }
-        finish?.let { GlkPointMarker(map, sdkContext, it, R.drawable.ic_finish) }
+        start?.let { GlkPointMarker(markerManager, sdkContext, it, R.drawable.ic_start) }
+        finish?.let { GlkPointMarker(markerManager, sdkContext, it, R.drawable.ic_finish) }
     }
     if (start == null || finish == null) return
 
@@ -138,9 +143,13 @@ private fun GlkRoute(
 }
 
 @Composable
-private fun GlkPointMarker(map: Map, sdkContext: Context, point: RouteSearchPoint, icon: Int) {
-    DisposableEffect(map, sdkContext, point, icon) {
-        val manager = MapObjectManager(map)
+private fun GlkPointMarker(
+    manager: MapObjectManager,
+    sdkContext: Context,
+    point: RouteSearchPoint,
+    icon: Int
+) {
+    DisposableEffect(manager, sdkContext, point, icon) {
         val marker = Marker(
             MarkerOptions(
                 position = point.coordinates.withElevation(),
@@ -151,7 +160,6 @@ private fun GlkPointMarker(map: Map, sdkContext: Context, point: RouteSearchPoin
         onDispose {
             manager.removeObject(marker)
             marker.close()
-            manager.close()
         }
     }
 }
